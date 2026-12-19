@@ -313,7 +313,7 @@
     const ready = await verifyBackend();
     setLoading(false);
     if (!ready) {
-      status.textContent = "線上報名暫未開放，請洽郭小姐 0953-056-201 協助報名。";
+      status.textContent = "線上報名暫未開放，請洽陳小姐 0930-885-835 協助報名。";
       return;
     }
     status.textContent = "";
@@ -421,7 +421,7 @@
   });
 
   verifyBackend().then(function(ready){
-    if (ready) trackEvent("page_view", { title: document.title });
-    else status.textContent = "線上報名暫未開放，請洽郭小姐 0953-056-201 協助報名。";
+    if (ready) { form.hidden=false; document.getElementById("availability").hidden=true; trackEvent("page_view", { title: document.title }); }
+    else status.textContent = "線上報名暫未開放，請洽陳小姐 0930-885-835 協助報名。";
   });
 })();

@@ -1,8 +1,11 @@
+// 保留原 Analytics.gs 讀取 11/15 的設定，1/9 統計由試算表公式更新。
 const EVENT_ID = "2026-11-15-happiness-tainan";
-const TARGET_SPREADSHEET_ID = "1C-Gsdza1XTP96gR8h4bYKVarYquuZtIfhkYYbEKlrrA";
-const REGISTRATION_CLOSED = false;
-const REGISTRATION_SHEET_NAME = "報名名單";
 const TRACKING_SHEET_NAME = "流量紀錄";
+const JAN_EVENT_ID = "2027-01-09-happiness-tainan";
+const TARGET_SPREADSHEET_ID = "1C-Gsdza1XTP96gR8h4bYKVarYquuZtIfhkYYbEKlrrA";
+const REGISTRATION_CLOSED = Date.now() >= Date.parse("2027-01-09T16:30:00+08:00");
+const REGISTRATION_SHEET_NAME = "0109報名名單";
+const JAN_TRACKING_SHEET_NAME = "0109流量紀錄";
 
 const REGISTRATION_HEADERS = [
   "報名時間","報名編號","活動編號","參加人數",
@@ -72,10 +75,10 @@ function doGet(e) {
 
   const health = {
     ok: true,
-    eventId: EVENT_ID,
+    eventId: JAN_EVENT_ID,
     registrationClosed: REGISTRATION_CLOSED,
-    service: "1115-happiness-registration",
-    version: "2026-11-01-1115",
+    service: "0109-happiness-registration",
+    version: "2027-01-09",
     tracking: true,
     message: "GAS 報名與流量追蹤服務運作中"
   };
@@ -90,7 +93,7 @@ function doPost(e) {
       return json_({ ok: false, message: "缺少資料" });
     }
 
-    if (clean_(e.parameter.eventId, 80) !== EVENT_ID) return json_({ok:false,message:"活動編號不符，請重新開啟11/15活動網站"});
+    if (clean_(e.parameter.eventId, 80) !== JAN_EVENT_ID) return json_({ok:false,message:"活動編號不符，請重新開啟1/9活動網站"});
     if (clean_(e.parameter.requestType, 40) === "track_event") {
       return handleTrackingEvent_(e.parameter);
     }
@@ -156,7 +159,7 @@ function handleRegistration_(parameter) {
 
   try {
     if (clean_(parameter.website, 100)) {
-      return json_({ ok: true, ignored: true });
+      return json_({ ok: false, ignored: true });
     }
 
     const eventId = safeCell_(clean_(parameter.eventId, 80));
@@ -195,6 +198,13 @@ function handleRegistration_(parameter) {
       });
     }
 
+    const limit = spreadsheet.getSheetByName("0109統計分析").getRange("B2").getValue();
+    if (limit !== "") {
+      if (!Number.isInteger(limit) || limit < 0) return json_({ok:false,message:"名額設定待確認，請洽陳小姐。"});
+      const n = sheet.getLastRow() - 1;
+      const total = n ? sheet.getRange(2,4,n,1).getValues().reduce((sum,r)=>sum+Number(r[0]),0) : 0;
+      if (total + partySize > limit) return json_({ok:false,message:total >= limit ? "本場名額已滿，請洽陳小姐詢問候補。" : "僅剩一個名額，請改選 1 位。"});
+    }
     if (hasExistingPhone_(sheet, eventId, phones)) {
       return json_({
         ok: false, duplicate: true,
@@ -230,6 +240,7 @@ function handleRegistration_(parameter) {
       safeCell_(clean_(parameter.utmTerm, 160))
     ]);
 
+    SpreadsheetApp.flush();
     return json_({ ok: true, recordId: recordId, message: "報名成功" });
   } finally {
     if (lock.hasLock()) lock.releaseLock();
@@ -248,8 +259,8 @@ function getOrCreateRegistrationSheet_(spreadsheet) {
 }
 
 function getOrCreateTrackingSheet_(spreadsheet) {
-  let sheet = spreadsheet.getSheetByName(TRACKING_SHEET_NAME);
-  if (!sheet) sheet = spreadsheet.insertSheet(TRACKING_SHEET_NAME);
+  let sheet = spreadsheet.getSheetByName(JAN_TRACKING_SHEET_NAME);
+  if (!sheet) sheet = spreadsheet.insertSheet(JAN_TRACKING_SHEET_NAME);
   ensureHeaders_(sheet, TRACKING_HEADERS, "#6f5a3e");
   return sheet;
 }
@@ -264,7 +275,7 @@ function checkRegistration_(parameter) {
   try {
     const eventId = clean_(parameter.eventId, 80);
     const recordId = clean_(parameter.recordId, 120);
-    if (eventId !== EVENT_ID || !recordId) return { ok: false, found: false };
+    if (eventId !== JAN_EVENT_ID || !recordId) return { ok: false, found: false };
 
     const spreadsheet = getSpreadsheet_();
     const sheet = getOrCreateRegistrationSheet_(spreadsheet);
@@ -324,7 +335,7 @@ function parseParticipants_(rawValue, partySize) {
     const phone = normalizePhone_(value && value.phone);
     const occupation = safeCell_(clean_(value && value.occupation, 50));
 
-    if (!name || !occupation) {
+    if (!name) {
       throw new Error("第" + (index + 1) + "位參加者資料不完整");
     }
     if (phone.length < 8 || phone.length > 15) {
