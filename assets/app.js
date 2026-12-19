@@ -390,7 +390,7 @@
 
       const result = await response.json();
       if (!result.ok) {
-        status.textContent = result.message || "報名資料無法送出，請確認後再試。";
+        status.textContent = /僅剩|剩餘/.test(result.message || "") ? "本次選擇的參加人數超過可預約席位，請調整人數或來電洽詢。" : (result.message || "報名資料無法送出，請確認後再試。");
         return;
       }
 
