@@ -343,7 +343,7 @@ function parseParticipants_(rawValue, partySize) {
     const phone = normalizePhone_(value && value.phone);
     const occupation = safeCell_(clean_(value && value.occupation, 50));
 
-    if (!name) {
+    if (!name || !occupation) {
       throw new Error("第" + (index + 1) + "位參加者資料不完整");
     }
     if (phone.length < 8 || phone.length > 15) {

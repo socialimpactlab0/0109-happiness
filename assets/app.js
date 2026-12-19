@@ -257,7 +257,7 @@
 
       group.querySelectorAll("input").forEach(function (input) {
         input.disabled = !active;
-        input.required = active && !input.name.endsWith("Occupation");
+        input.required = active;
         if (!active) input.value = "";
       });
     });
@@ -269,8 +269,7 @@
       participants.push({
         name: String(formData.get("participant" + index + "Name") || "").trim(),
         phone: normalizePhone(formData.get("participant" + index + "Phone")),
-        // 留白以明確的缺省標記送至既有 GAS，兼容後台的非空檢查。
-        occupation: String(formData.get("participant" + index + "Occupation") || "").trim() || "未填寫"
+        occupation: String(formData.get("participant" + index + "Occupation") || "").trim()
       });
     }
     return participants;
@@ -328,6 +327,12 @@
     }
     const participants = collectParticipants(formData, partySize);
 
+    const missingOccupation = participants.findIndex(function (p) { return !p.occupation; });
+    if (missingOccupation !== -1) {
+      status.textContent = "請填寫第 " + (missingOccupation + 1) + " 位參加者的職業。";
+      form.elements["participant" + (missingOccupation + 1) + "Occupation"].focus();
+      return;
+    }
     const invalidPhoneIndex = participants.findIndex(function (participant) {
       return participant.phone.length < 8 || participant.phone.length > 15;
     });
