@@ -30,7 +30,7 @@
 
   const VISITOR_KEY = "tea_event_visitor_id_v1_" + config.EVENT_ID;
   const SESSION_KEY = "tea_event_session_id_v1_" + config.EVENT_ID;
-  const ATTRIBUTION_KEY = "tea_event_attribution_v1_" + config.EVENT_ID;
+  const ATTRIBUTION_KEY = "tea_event_attribution_v2_" + config.EVENT_ID + "_" + document.documentElement.dataset.edition;
   const PENDING_SUBMISSION_KEY = "tea_event_pending_submission_v1_" + config.EVENT_ID;
 
   const visitorId = getOrCreateId(localStorage, VISITOR_KEY);
@@ -195,6 +195,7 @@
     };
 
     if (Object.values(current).some(Boolean)) {
+      if (!current.utmContent) current.utmContent = document.documentElement.dataset.edition || "";
       saveAttribution(current);
       return current;
     }
@@ -203,7 +204,7 @@
       utmSource: saved.utmSource || "",
       utmMedium: saved.utmMedium || "",
       utmCampaign: saved.utmCampaign || "",
-      utmContent: saved.utmContent || "",
+      utmContent: saved.utmContent || document.documentElement.dataset.edition || "",
       utmTerm: saved.utmTerm || "",
       fbclid: saved.fbclid || ""
     };
