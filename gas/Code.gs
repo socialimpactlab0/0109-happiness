@@ -60,6 +60,14 @@ function setupTrackingSheet() {
   return "流量紀錄設定完成";
 }
 
+function registrationClosedJan_() {
+  if (REGISTRATION_CLOSED) return true;
+  const stats = getSpreadsheet_().getSheetByName("0109統計分析");
+  if (!stats || stats.getRange("B13").getValue() !== "開放") return true;
+  const limit = stats.getRange("B2").getValue();
+  return limit !== "" && (!Number.isInteger(limit) || limit <= Number(stats.getRange("B3").getValue()));
+}
+
 function doGet(e) {
   const parameter = e && e.parameter ? e.parameter : {};
   if (clean_(parameter.requestType, 40) === "check_registration") {
@@ -76,7 +84,7 @@ function doGet(e) {
   const health = {
     ok: true,
     eventId: JAN_EVENT_ID,
-    registrationClosed: REGISTRATION_CLOSED,
+    registrationClosed: registrationClosedJan_(),
     service: "0109-happiness-registration",
     version: "2027-01-09",
     tracking: true,
@@ -151,7 +159,7 @@ function handleTrackingEvent_(parameter) {
 }
 
 function handleRegistration_(parameter) {
-  if (REGISTRATION_CLOSED) {
+  if (registrationClosedJan_()) {
     return json_({ ok: false, closed: true, message: "本場報名已截止" });
   }
 
@@ -367,4 +375,3 @@ function json_(payload) {
     .createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
 }
-
