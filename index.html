@@ -123,14 +123,6 @@ input,select{padding:16px;font-size:19px;min-height:56px}
  .dock .btn{font-size:19px;padding:14px 22px;min-height:52px}
  footer{padding-bottom:130px}
 }
-
-/* 保留邀請卡左上角文字及手機表單的可用寬度 */
-.hero-img{width:100%;min-width:0}
-.hero-img img{border-top-left-radius:18% 14%;border-top-right-radius:36% 29%}
-fieldset,.hero-text,.speaker article,.place article{min-width:0}
-.consent input{min-height:0;flex:none}
-@media(max-width:820px){.speaker{gap:24px}.hero-img{margin-inline:auto}.hero-img:after{width:clamp(64px,21vw,88px);height:clamp(64px,21vw,88px)}}
-@media(max-width:400px){.cta-row{gap:10px}.cta-row .btn,.dock .btn{padding-inline:15px}.dock b{font-size:15px}.place article{padding:24px 20px}fieldset{padding-inline:12px}.facts li{padding-inline:12px}}
 </style><script defer src="config.js?v=0109"></script><script defer src="assets/app.js?v=0109occupation"></script></head>
 <body class="theme">
 <div class="deco" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -159,7 +151,12 @@ fieldset,.hero-text,.speaker article,.place article{min-width:0}
 
 <section class="speaker" id="shenyun">
 <article class="who"><small>主講人</small><h2>周明輝 院長</h2><ul><li>精神科醫師・康舟診所院長</li><li>成功大學醫學系畢業</li><li>成大公衛所博士</li></ul></article>
-<article class="why"><small>神韻藝術分享　／　演出精華影片欣賞</small><h2>為什麼一位精神科醫師，想和您談藝術？</h2><p>有些心事，說聲「別想了」也放不下。可有時候，專心聽完一段音樂，才發現自己有好幾分鐘沒再想那件事。</p><p>這也是我想和您分享神韻的原因。神韻藝術團用中國古典舞和管弦樂，演繹傳統故事。看見故事裡有人在困難中伸出援手，也許會想起，自己也曾這樣被人照顧過。</p><p>我會分享演出中打動我的片刻。一起看片時，也邀您留意，哪段旋律讓心安靜下來，哪個動作讓您會心一笑？</p></article>
+<article class="why"><small>神韻藝術分享　／　演出精華影片欣賞</small><h2>面對生活的種種壓力，<br>藝術，為心靈開啟另一扇窗</h2>
+<p>生活節奏愈來愈快，來自工作、家庭與周遭環境的種種壓力，讓許多人的身心長期處於緊繃的狀態。</p>
+<p>有些煩惱需要時間才能解決，有些責任也無法輕易放下。但即使如此，我們依然可以為自己的心靈，留一份美好。</p>
+<p><strong>而藝術，正是放鬆身心、滋養心靈的另一種選擇。</strong></p>
+<p>周明輝院長曾親身欣賞神韻演出，深深感受到音樂、舞蹈與傳統文化所蘊含的純善純美，也因此特別想將這份美好分享給更多人。</p>
+<p>希望透過這場分享，讓每一位承受著生活壓力的朋友，都有機會感受藝術帶來的寧靜、喜悅與感動，為自己的生活增添一份溫暖與力量。</p></article>
 </section>
 
 <section class="place">
@@ -179,6 +176,6 @@ fieldset,.hero-text,.speaker article,.place article{min-width:0}
 <div class="dock"><b>1/9 台南・額滿為止</b><a href="#registration" class="btn">免費報名 ↓</a></div>
 <script>
 // gentle reveal on scroll
-(function(){if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=document.querySelectorAll('.facts li,.list article,.speaker article,.place article,.reflection,#registration');els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:0});els.forEach(function(e){io.observe(e)})})();
+(function(){if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=document.querySelectorAll('.facts li,.list article,.speaker article,.place article,.reflection,#registration');els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
 </script>
 </body></html>
