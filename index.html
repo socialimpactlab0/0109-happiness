@@ -123,6 +123,12 @@ input,select{padding:16px;font-size:19px;min-height:56px}
  .dock .btn{font-size:19px;padding:14px 22px;min-height:52px}
  footer{padding-bottom:130px}
 }
+.tea-info{margin:16px 0 0;background:#fffaf2;border-radius:20px;padding:clamp(18px,3vw,30px);line-height:1.65}
+.tea-info div{display:grid;grid-template-columns:6em 1fr;gap:12px}
+.tea-info div+div{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.tea-info dt{color:#8f4a1f;font-weight:700}
+.tea-info dd{margin:0}
+@media(max-width:620px){.tea-info div{grid-template-columns:1fr;gap:4px}}
 </style><script defer src="config.js?v=0109"></script><script defer src="assets/app.js?v=0109occupation"></script></head>
 <body class="theme">
 <div class="deco" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -132,10 +138,10 @@ input,select{padding:16px;font-size:19px;min-height:56px}
     <div class="tag">台南安平　／　免費公益茶會</div>
     <h1>最近的您，<br><em>過得好嗎？</em></h1>
     <p class="lead">我是精神科醫師周明輝。平常在診間，總是大家來預約我的時間。這次，換我約您一個下午，好嗎？</p>
-    <p>明明很累，怎麼一關燈，腦子反而更忙了？</p>
-    <p>我想趁這場免費茶會，陪您認識壓力在身上留下的訊號，聊聊白天的牽掛和夜裡的睡眠，也分享今晚就能試的放鬆方法。</p>
+    <p>明明很累了，一關燈，白天那句話又在腦子裡重播。當時要是換個說法，會不會好一點？</p>
+    <p>如果您也有過這樣的夜晚，這個下午，我想陪您聊聊壓力和睡眠，分享一個今晚就能試的放鬆方法。</p>
     <p>我們還會一起欣賞神韻演出片段。我想和您分享，為什麼我喜歡這場演出。</p>
-    <div class="cta-row"><a class="btn" href="#registration">免費預約入席 ↓</a><b class="cap">額滿為止</b></div>
+    <div class="cta-row"><a class="btn" href="#registration">免費線上報名 ↓</a><b class="cap">限額 100 名・可攜伴報名</b></div>
   </div>
   <figure class="hero-img"><img src="assets/images/0109-afternoon.jpg" width="1080" height="1350" alt="精神科醫師周明輝院長邀請您，這次，換我預約您一個下午，好嗎？"></figure>
 </header>
@@ -145,14 +151,19 @@ input,select{padding:16px;font-size:19px;min-height:56px}
   <li><span class="ic" aria-hidden="true">時</span><div><small>時間</small><b><span class="nw">14:00 入場</span>　<span class="nw">14:30–16:30</span></b></div></li>
   <li><span class="ic" aria-hidden="true">地</span><div><small>地點</small><b>台南維悅酒店・B1 國際會議廳</b></div></li>
 </ul>
+<dl class="tea-info">
+  <div><dt>活動內容</dt><dd>周明輝院長談壓力與睡眠，並分享觀演心得，和您一起欣賞神韻演出精華影片。</dd></div>
+  <div><dt>參加方式</dt><dd>茶會免費，無須購票。若您對神韻現場演出有興趣，可向志工洽詢場次或請志工協助購票。</dd></div>
+  <div><dt>主辦單位</dt><dd>社團法人台灣法輪大法學會</dd></div>
+</dl>
 
 <section class="learn"><div class="sec-head"><small>壓力、睡眠與藝術</small><h2>這個下午，您可以帶走什麼？</h2></div><div class="list">
-<article><span class="num">01</span><h3>身體什麼時候開始緊繃？</h3><p>坐下來吃飯，才發現肩膀一直聳著。回想一下，從哪一刻開始用力的？我會陪您從這些日常細節，找出自己容易緊繃的時刻。</p></article>
-<article><span class="num">02</span><h3>為什麼一躺下就想個不停？</h3><p>白天忙著處理事情，夜裡才有空擔心。從反覆想著今天的一句話，到惦記明天的事，我們一起看看這些牽掛和入睡有什麼關係。</p></article>
-<article><span class="num">03</span><h3>心事還在，怎麼歇一歇？</h3><p>有些事一時還沒有答案。今晚，試著把手機放到一旁，專心聽完一首喜歡的曲子。聽完後，留意一下肩膀和心情，有沒有什麼不同？</p></article></div></section>
+<article><span class="num">01</span><h3>我的肩膀，什麼時候繃得這麼緊？</h3><p>坐下來吃飯，才發現肩膀還聳著。從這些容易忽略的小動作，練習察覺身體什麼時候開始緊繃。</p></article>
+<article><span class="num">02</span><h3>怎麼一躺下，心事全回來了？</h3><p>白天忙著工作、照顧家人，夜裡一安靜下來，又開始惦記明天的事。我們一起看看，這些牽掛怎麼影響睡眠。</p></article>
+<article><span class="num">03</span><h3>事情還沒解決，我能先歇一歇嗎？</h3><p>有些事一時還沒有答案。今晚，試著把手機放到一旁，專心聽完一首喜歡的曲子。聽完後，留意一下肩膀和心情，有沒有什麼不同？</p></article></div></section>
 
 <section class="speaker" id="shenyun">
-<article class="who"><small>主講人</small><h2>周明輝 院長</h2><ul><li>精神科醫師・康舟診所院長</li><li>成功大學醫學系畢業</li><li>成大公衛所博士</li></ul></article>
+<article class="who"><small>主講人</small><h2>周明輝 院長</h2><ul><li>精神科醫師・康舟診所院長</li><li>成功大學醫學系畢業</li><li>成大公衛所博士</li></ul><p>周院長希望走出診間，趁著週六午後，和大家聊聊平日怎麼照顧自己，也把他欣賞神韻時的感動分享給您。</p></article>
 <article class="why"><small>周院長的觀演心得　／　神韻演出片段欣賞</small><h2>面對生活的種種壓力，<br>藝術，為心靈開啟另一扇窗</h2>
 <p>工作上的難題、家裡的牽掛，有些得花時間處理，有些也許會陪著我們很久。可您不必等到一切都安頓好了，才留一點時間給自己。</p>
 <p>有時候，聽著一段旋律，看著舞臺上的故事，跟著笑了、感動了，才發現，原來自己也有這樣輕鬆的時刻。</p>
@@ -161,20 +172,22 @@ input,select{padding:16px;font-size:19px;min-height:56px}
 </section>
 
 <section class="place">
-<article><small>活動時間</small><h2>2027 年 1 月 9 日（六）</h2><p>下午 2:00 入場，2:30 開始，4:30 結束</p><p>茶會免費參加，無須購票。若您對神韻演出有興趣，現場志工可提供演出資訊並協助購票，是否購票由您自行決定。</p></article>
+<article><small>活動時間</small><h2>2027 年 1 月 9 日（六）</h2><p>下午 2:00 入場，2:30 開始，4:30 結束</p></article>
 <article><small>會場資訊</small><h2>維悅酒店</h2><p>B1 國際會議廳<br>臺南市安平區慶平路 539 號</p><p><a class="map" href="https://www.google.com/maps/search/?api=1&query=台南維悅酒店慶平路539號" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a></p></article>
 </section>
 
 <section class="reflection"><h2>有多久，沒有為自己安排一個下午了？</h2><p>生活裡的事總有忙不完的時候。平常總是您在照顧別人，這個下午，也請好好照顧自己。</p><p>一個人來很好，和在乎的人一起來，也很好。</p><p class="sign">1 月 9 日，我在台南等您。<br>周明輝 敬邀</p></section>
 
-<section id="registration"><small>1 月 9 日　／　免費參加・額滿為止</small><h2>免費預約・為自己留個位子</h2>
+<section id="registration"><small>1 月 9 日　／　免費參加</small><h2>免費預約・為自己留個位子</h2>
+<p>茶會包含壓力與睡眠講座、神韻演出片段欣賞及心得分享。參加茶會無須購票，有興趣的朋友可向志工洽詢神韻購票資訊。</p>
+<small>主辦單位｜社團法人台灣法輪大法學會</small>
 <p id="availability">線上表單尚未開放時，歡迎直接來電報名。</p>
 <p class="phone">電話報名及異動　<a href="tel:0930885835">陳小姐 0930-885-835</a></p>
 <form hidden method="post" id="registrationForm"><h3>線上報名</h3><p class="helper">每次可報名 1–2 位，請填寫每位參加者的職業。</p><label><span>參加人數</span><select name="partySize" required><option value="1">1 位</option><option value="2">2 位</option></select></label>
 <fieldset data-participant="1" ><legend>第 1 位參加者</legend><label><span>姓名 *</span><input name="participant1Name" maxlength="40" autocomplete="name" required></label><label><span>聯絡電話 *</span><input name="participant1Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label><label><span>職業 *</span><input name="participant1Occupation" maxlength="50" required pattern=".*\S.*" title="請填寫職業，不能只輸入空格"></label></fieldset><fieldset data-participant="2" hidden><legend>第 2 位參加者</legend><label><span>姓名 *</span><input name="participant2Name" maxlength="40" autocomplete="name" required></label><label><span>聯絡電話 *</span><input name="participant2Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label><label><span>職業 *</span><input name="participant2Occupation" maxlength="50" required pattern=".*\S.*" title="請填寫職業，不能只輸入空格"></label></fieldset><div class="honeypot" aria-hidden="true"><label>請留白<input name="website" tabindex="-1" autocomplete="off"></label></div><label class="consent"><input type="checkbox" required name="consent"><span>我同意主辦單位使用本次填寫的資料，辦理活動報名與聯繫。</span></label><p class="privacy-note">資料用於本次活動報名與聯絡。如需查詢、更正或刪除，請洽陳小姐 0930-885-835。</p><button type="submit" class="btn submit submit-button"><span class="button-text">送出報名</span><span class="button-loading" hidden>資料送出中…</span></button><p id="formStatus" class="status" role="status" aria-live="polite"></p></form>
 <div hidden id="successState" role="status"><h3>報名成功，1 月 9 日見！</h3><p>下午 2 點起，請到維悅酒店 B1 國際會議廳入場。</p><button class="btn" id="newRegistration">再幫親友報名</button></div></section></main>
-<footer><p><a href="assets/images/0109-afternoon.jpg" download>儲存邀請卡</a>　・　<a href="https://line.me/R/msg/text/?%E3%80%8C%E9%80%99%E6%AC%A1%EF%BC%8C%E6%8F%9B%E6%88%91%E9%A0%90%E7%B4%84%E6%82%A8%E4%B8%80%E5%80%8B%E4%B8%8B%E5%8D%88%EF%BC%8C%E5%A5%BD%E5%97%8E%EF%BC%9F%E3%80%8D%E5%91%A8%E6%98%8E%E8%BC%9D%E9%99%A2%E9%95%B7%E9%82%80%E6%82%A8%201%2F9%20%E5%88%B0%E5%8F%B0%E5%8D%97%E7%B6%AD%E6%82%85%E9%85%92%E5%BA%97%E8%81%8A%E8%81%8A%E5%A3%93%E5%8A%9B%E8%88%87%E7%9D%A1%E7%9C%A0%EF%BC%8C%E4%B8%80%E8%B5%B7%E6%AC%A3%E8%B3%9E%E7%A5%9E%E9%9F%BB%E6%BC%94%E5%87%BA%E7%B2%BE%E8%8F%AF%E5%BD%B1%E7%89%87%E3%80%82%E5%85%8D%E8%B2%BB%E9%A0%90%E7%B4%84%E5%85%A5%E5%B8%AD%E3%80%82%0Ahttps%3A%2F%2Fsocialimpactlab0.github.io%2F0109-happiness%2F%3Futm_source%3Dline%26utm_medium%3Dshare%26utm_campaign%3D0109_tea%26utm_content%3Ddoctor_invite">用 LINE 邀請親友</a></p>主辦單位｜社團法人台灣法輪大法學會</footer>
-<div class="dock"><b>1/9 台南・額滿為止</b><a href="#registration" class="btn">免費報名 ↓</a></div>
+<footer><p><a href="assets/images/0109-afternoon.jpg" download>儲存邀請卡</a>　・　<a href="https://line.me/R/msg/text/?1%2F9%EF%BC%88%E5%85%AD%EF%BC%89%E4%B8%8B%E5%8D%88%E6%9C%89%E7%A9%BA%E5%97%8E%EF%BC%9F%E6%83%B3%E7%B4%84%E4%BD%A0%E4%B8%80%E8%B5%B7%E5%8E%BB%E5%8F%B0%E5%8D%97%E7%B6%AD%E6%82%85%E9%85%92%E5%BA%97%EF%BC%8C%E8%81%BD%E5%91%A8%E6%98%8E%E8%BC%9D%E9%99%A2%E9%95%B7%E8%81%8A%E5%A3%93%E5%8A%9B%E5%92%8C%E7%9D%A1%E7%9C%A0%EF%BC%8C%E4%B9%9F%E6%9C%83%E4%B8%80%E8%B5%B7%E7%9C%8B%E7%A5%9E%E9%9F%BB%E6%BC%94%E5%87%BA%E7%89%87%E6%AE%B5%E3%80%82%E8%8C%B6%E6%9C%83%E5%85%8D%E8%B2%BB%EF%BC%8C%E5%8F%AF%E4%BB%A5%E5%85%A9%E5%80%8B%E4%BA%BA%E4%B8%80%E8%B5%B7%E5%A0%B1%E5%90%8D%E3%80%82%0Ahttps%3A%2F%2Fsocialimpactlab0.github.io%2F0109-happiness%2F%3Futm_source%3Dline%26utm_medium%3Dshare%26utm_campaign%3D0109_tea%26utm_content%3Ddoctor_invite">用 LINE 邀請親友</a></p></footer>
+<div class="dock"><b>1/9 台南・可攜伴</b><a href="#registration" class="btn">免費報名 ↓</a></div>
 <script>
 // gentle reveal on scroll
 (function(){if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=document.querySelectorAll('.facts li,.list article,.speaker article,.place article,.reflection,#registration');els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
