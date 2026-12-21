@@ -55,7 +55,15 @@ body,.letter p,.note,.helper,input,select,summary,.btn{font-size:19px}summary{cu
 .place{gap:4%}.place article{min-width:0}.place a{display:inline-block;padding:6px 0}
 .btn{min-height:46px}.dock{gap:5px}summary{padding:5px 0}
 @media(max-width:760px){header h1{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#registration{padding:20px 5%}.letter h3{font-size:clamp(19px,5.3vw,23px)}.dock b{font-size:14px}.dock .btn{white-space:nowrap}footer{padding-inline:5%}.companion{margin-inline:auto}}
-</style><script defer src="config.js?v=0109"></script><script defer src="assets/app.js?v=0109occupation"></script></head>
+</style><script defer src="config.js?v=0109"></script><script defer src="assets/app.js?v=0109occupation"></script><style>
+.companion{max-width:700px;margin:48px auto 0;text-align:center;padding:0 4%;scroll-margin-top:22px}
+.companion h2{font-size:clamp(24px,3vw,32px);text-wrap:balance}
+.companion label{display:block;font-size:19px;margin:18px auto}
+.companion #who{width:min(100%,260px);min-height:50px;padding:8px 12px;margin:10px auto;background:white;font-size:19px;scroll-margin:100px}
+.companion #invite{max-width:520px;margin:20px auto;padding:16px 20px;text-align:left;border-radius:12px;line-height:1.75;font-size:19px}
+.companion .byline{font-size:16px;line-height:1.65;margin:16px auto 0}
+.companion .btn{scroll-margin-bottom:110px}
+</style></head>
 <body><main><header>
 <img src="assets/images/joy-zhou-1221.jpg" width="1080" height="1350" alt="忙著過日子，也別忘了幸福。精神科醫師周明輝院長陪您聊幸福。">
 <div><div class="tag">台南安平　／　免費公益茶會</div>
@@ -83,7 +91,7 @@ body,.letter p,.note,.helper,input,select,summary,.btn{font-size:19px}summary{cu
 <p>電話報名及異動　<a href="tel:0930885835">陳小姐 0930-885-835</a></p>
 <form hidden method="post" id="registrationForm"><h3>線上報名</h3><p class="helper">每次可報名 1–2 位，請填寫每位參加者的職業。兩人同行請填不同的手機號碼。</p><label><span>參加人數</span><select name="partySize" required><option value="1">1 位</option><option value="2">2 位</option></select></label>
 <fieldset data-participant="1" ><legend>第 1 位參加者</legend><label><span>姓名 *</span><input name="participant1Name" maxlength="40" autocomplete="name" required></label><label><span>聯絡手機 *</span><input name="participant1Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label><label><span>職業 *</span><input name="participant1Occupation" maxlength="50" required pattern=".*\S.*" title="請填寫職業，不能只輸入空格"></label></fieldset><fieldset data-participant="2" hidden><legend>第 2 位參加者</legend><label><span>姓名 *</span><input name="participant2Name" maxlength="40" autocomplete="name" required></label><label><span>聯絡手機 *</span><input name="participant2Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label><label><span>職業 *</span><input name="participant2Occupation" maxlength="50" required pattern=".*\S.*" title="請填寫職業，不能只輸入空格"></label></fieldset><div class="honeypot" aria-hidden="true"><label>請留白<input name="website" tabindex="-1" autocomplete="off"></label></div><label class="consent"><input type="checkbox" required name="consent"><span>我同意主辦單位使用本次填寫的資料，辦理活動報名與聯繫。</span></label><p class="privacy-note">資料用於本次活動報名與聯絡。如需查詢、更正或刪除，請洽陳小姐 0930-885-835。</p><button type="submit" class="btn submit submit-button"><span class="button-text">送出報名</span><span class="button-loading" hidden>資料送出中…</span></button><p id="formStatus" class="status" role="status" aria-live="polite"></p></form>
-<div hidden id="successState" role="status"><h3>報名成功，1 月 9 日見！</h3><p>下午 2 點起，請到維悅酒店 B1 國際會議廳入場。</p><p><a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=周明輝院長幸福公益茶會&dates=20270109T063000Z/20270109T083000Z&location=台南維悅酒店B1國際會議廳（安平區慶平路539號）&details=14點入場，陳小姐0930-885-835">加入 Google 行事曆 ↗</a></p><button class="btn" id="newRegistration">再幫親友報名</button></div></section><div class="companion"><h2>這次，把「改天」約在 1 月 9 日</h2><label>我想約誰一起來？<select id="who"><option>老朋友</option><option>爸爸</option><option>媽媽</option><option>另一半</option><option>自己</option></select></label><p id="invite" aria-live="polite"></p><a class="btn" id="share">用 LINE 邀請</a><a class="btn" id="solo" hidden href="#registration">為自己報名 ↓</a><p class="byline">傳送邀請不會保留座位，請記得完成報名。</p></div>
+<div hidden id="successState" role="status"><h3>報名成功，1 月 9 日見！</h3><p>下午 2 點起，請到維悅酒店 B1 國際會議廳入場。</p><p><a target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=周明輝院長幸福公益茶會&dates=20270109T063000Z/20270109T083000Z&location=台南維悅酒店B1國際會議廳（安平區慶平路539號）&details=14點入場，陳小姐0930-885-835">加入 Google 行事曆 ↗</a></p><button class="btn" id="newRegistration">再幫親友報名</button></div></section><div class="companion"><h2>這次，把「改天」約在 1 月 9 日</h2><label>我想約誰一起來？<select id="who"><option>老朋友</option><option>爸爸</option><option>媽媽</option><option>另一半</option><option>自己</option><option>愛聽音樂的朋友</option><option>愛看舞蹈的朋友</option></select></label><p id="invite" aria-live="polite"></p><a class="btn" id="share">用 LINE 邀請</a><a class="btn" id="solo" hidden href="#registration">為自己報名 ↓</a><p class="byline">傳送邀請不會保留座位，請記得完成報名。</p></div>
 </main>
 <footer><p><a download href="assets/images/joy-zhou-1221.jpg">儲存邀請卡</a>　·　<a href="#who">邀請親友</a></p>主辦單位｜社團法人台灣法輪大法學會</footer>
 <div class="dock"><b>1/9 幸福茶會・免費</b><a href="#registration" class="btn">免費報名 ↓</a></div><script>
@@ -93,15 +101,28 @@ if ('IntersectionObserver' in window) {
   }).observe(document.getElementById('registration'));
 }
 </script><script>
-const who=document.querySelector('#who'),link=document.querySelector('#share'),inv=document.querySelector('#invite');
+(function(){
+const who=document.getElementById('who'), invite=document.getElementById('invite'), share=document.getElementById('share'), solo=document.getElementById('solo');
+const messages=[
+  "上次說「改天聚聚」，這次就約 1/9 好嗎？一起喝杯茶，聽周醫師聊聊生活裡的幸福。",
+  "爸，1/9 下午一起喝杯茶好嗎？想陪你聽聽周醫師聊幸福，也想聽聽你最近在忙什麼。",
+  "媽，1/9 下午留給我們好嗎？一起去喝茶、聽周醫師聊幸福，好好享受一個下午。",
+  "我們常說「等忙完再約」，這次就約 1/9，一起喝杯茶，聽周醫師聊聊生活裡的幸福，好嗎？",
+  "這個下午，留給自己。",
+  "你有沒有一聽就覺得幸福的曲子？1/9 一起喝茶、聽周醫師聊幸福，再跟我分享那首歌吧！",
+  "你總能看出舞蹈裡的小細節。1/9 一起去聽周醫師聊幸福、看神韻片段，結束後再聊聊最喜歡的那一幕，好嗎？"
+];
 function personalize(event){
-const i=who.selectedIndex;
-inv.textContent=['上次說改天聚聚，這次就約 1/9 好嗎？一起到台南維悅酒店喝茶，聽周醫師聊聊壓力和睡眠。','爸，1/9 下午我陪你去台南維悅酒店喝茶、聽周醫師聊聊睡眠，好嗎？','媽，1/9 下午我陪妳去台南維悅酒店喝茶、聽周醫師聊聊睡眠，好嗎？','1/9 下午，我們一起到台南維悅酒店喝杯茶，聽周醫師聊聊幸福，好嗎？','這個下午，留給自己。'][i];
-const solo=document.getElementById('solo');
-link.hidden=i===4;solo.hidden=i!==4;
-if(i===4){if(event?.type==='change')solo.click();return}
-link.href='https://line.me/R/msg/text/?'+encodeURIComponent(inv.textContent+'\n14:30–16:30，還有神韻演出精華影片欣賞。茶會免費，請事先報名。\nhttps://socialimpactlab0.github.io/0109-happiness/joy.html?utm_source=line&utm_medium=share&utm_campaign=0109_tea&utm_content=joy_doctor')}
-who.onchange=personalize;personalize();
+  const i=who.selectedIndex;
+  invite.textContent=messages[i];
+  share.hidden=i===4; solo.hidden=i!==4;
+  if(i===4){if(event && event.type==='change')solo.click();return;}
+  share.href='https://line.me/R/msg/text/?'+encodeURIComponent(messages[i]+'\n1/9（六）14:30–16:30，14:00 入場\n台南維悅酒店 B1 國際會議廳\n茶會免費，現場播放神韻演出精華影片。請事先報名。\nhttps://socialimpactlab0.github.io/0109-happiness/joy.html?utm_source=line&utm_medium=share&utm_campaign=0109_tea&utm_content=joy_doctor');
+}
+who.addEventListener('change',personalize);
+window.addEventListener('pageshow',personalize);
+personalize();
+})();
 const availability=document.getElementById('availability');
 function showContact(){if(!availability.hidden)availability.textContent='目前無法顯示報名表，請來電洽詢。'}
 new MutationObserver(showContact).observe(document.getElementById('formStatus'),{childList:true});

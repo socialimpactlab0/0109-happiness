@@ -155,7 +155,15 @@ input,select{padding:16px;font-size:19px;min-height:56px}
 .pause p{min-height:5.7em}.place article{padding:24px 20px}
 }
 @media(max-width:370px){.dock{font-size:15px}.dock .btn{font-size:17px;padding:12px}}
-</style><script defer src="config.js?v=0109"></script><script defer src="assets/app.js?v=0109occupation"></script></head>
+</style><script defer src="config.js?v=0109"></script><script defer src="assets/app.js?v=0109occupation"></script><style>
+.companion{max-width:700px;margin:48px auto 0;text-align:center;padding:0 4%;scroll-margin-top:22px}
+.companion h2{font-size:clamp(24px,3vw,32px);text-wrap:balance}
+.companion label{display:block;font-size:19px;margin:18px auto}
+.companion #who{width:min(100%,260px);min-height:50px;padding:8px 12px;margin:10px auto;background:white;font-size:19px;scroll-margin:100px}
+.companion #invite{max-width:520px;margin:20px auto;padding:16px 20px;text-align:left;border-radius:12px;line-height:1.75;font-size:19px}
+.companion .byline{font-size:16px;line-height:1.65;margin:16px auto 0}
+.companion .btn{scroll-margin-bottom:110px}
+.companion #invite{background:#f6eadb;color:#493124}</style></head>
 <body class="theme">
 <div class="deco" aria-hidden="true"><i></i><i></i><i></i></div>
 <main>
@@ -223,8 +231,8 @@ input,select{padding:16px;font-size:19px;min-height:56px}
 <p class="phone">電話報名及異動　<a href="tel:0930885835">陳小姐 0930-885-835</a></p>
 <form hidden method="post" id="registrationForm"><h3>線上報名</h3><p class="helper">每次可報名 1–2 位，請填寫每位參加者的職業。</p><label><span>參加人數</span><select name="partySize" required><option value="1">1 位</option><option value="2">2 位</option></select></label>
 <fieldset data-participant="1" ><legend>第 1 位參加者</legend><label><span>姓名 *</span><input name="participant1Name" maxlength="40" autocomplete="name" required></label><label><span>聯絡電話 *</span><input name="participant1Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label><label><span>職業 *</span><input name="participant1Occupation" maxlength="50" required pattern=".*\S.*" title="請填寫職業，不能只輸入空格"></label></fieldset><fieldset data-participant="2" hidden><legend>第 2 位參加者</legend><label><span>姓名 *</span><input name="participant2Name" maxlength="40" autocomplete="name" required></label><label><span>聯絡電話 *</span><input name="participant2Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></label><label><span>職業 *</span><input name="participant2Occupation" maxlength="50" required pattern=".*\S.*" title="請填寫職業，不能只輸入空格"></label></fieldset><div class="honeypot" aria-hidden="true"><label>請留白<input name="website" tabindex="-1" autocomplete="off"></label></div><label class="consent"><input type="checkbox" required name="consent"><span>我同意主辦單位使用本次填寫的資料，辦理活動報名與聯繫。</span></label><p class="privacy-note">資料用於本次活動報名與聯絡。如需查詢、更正或刪除，請洽陳小姐 0930-885-835。</p><button type="submit" class="btn submit submit-button"><span class="button-text">送出報名</span><span class="button-loading" hidden>資料送出中…</span></button><p id="formStatus" class="status" role="status" aria-live="polite"></p></form>
-<div hidden id="successState" role="status"><h3>報名成功，1 月 9 日見！</h3><p>下午 2 點起，請到維悅酒店 B1 國際會議廳入場。</p><button class="btn" id="newRegistration">再幫親友報名</button></div></section></main>
-<footer><p><a href="assets/images/0109-afternoon.jpg" download>儲存邀請卡</a>　・　<a href="https://line.me/R/msg/text/?%E7%9C%8B%E5%88%B0%E9%80%99%E5%A0%B4%E8%8C%B6%E6%9C%83%E5%B0%B1%E6%83%B3%E5%88%B0%E4%BD%A0%E3%80%82%E6%88%91%E5%80%91%E5%A5%BD%E4%B9%85%E6%B2%92%E4%B8%80%E8%B5%B7%E5%9D%90%E4%B8%8B%E4%BE%86%E4%BA%86%EF%BC%8C1%2F9%EF%BC%88%E5%85%AD%EF%BC%89%E4%B8%8B%E5%8D%88%E8%A6%81%E4%B8%8D%E8%A6%81%E4%B8%80%E8%B5%B7%E5%8E%BB%E5%8F%B0%E5%8D%97%E7%B6%AD%E6%82%85%E9%85%92%E5%BA%97%EF%BC%9F%E5%91%A8%E6%98%8E%E8%BC%9D%E9%99%A2%E9%95%B7%E6%9C%83%E8%81%8A%E5%A3%93%E5%8A%9B%E5%92%8C%E7%9D%A1%E7%9C%A0%EF%BC%8C%E4%B9%9F%E6%9C%83%E6%94%BE%E7%A5%9E%E9%9F%BB%E6%BC%94%E5%87%BA%E7%89%87%E6%AE%B5%E3%80%82%E5%85%8D%E8%B2%BB%E5%8F%83%E5%8A%A0%EF%BC%8C%E4%BD%A0%E6%9C%89%E7%A9%BA%E7%9A%84%E8%A9%B1%EF%BC%8C%E6%88%91%E5%B9%AB%E6%88%91%E5%80%91%E4%B8%80%E8%B5%B7%E5%A0%B1%E5%90%8D%E3%80%82%0Ahttps%3A%2F%2Fsocialimpactlab0.github.io%2F0109-happiness%2F%3Futm_source%3Dline%26utm_medium%3Dshare%26utm_campaign%3D0109_tea%26utm_content%3Ddoctor_invite">用 LINE 約在乎的人一起來</a></p></footer>
+<div hidden id="successState" role="status"><h3>報名成功，1 月 9 日見！</h3><p>下午 2 點起，請到維悅酒店 B1 國際會議廳入場。</p><button class="btn" id="newRegistration">再幫親友報名</button></div></section><div class="companion"><h2>這個下午，想陪誰一起放鬆？</h2><label>我想約誰一起來？<select id="who"><option>老朋友</option><option>爸爸</option><option>媽媽</option><option>另一半</option><option>自己</option><option>愛聽音樂的朋友</option><option>愛看舞蹈的朋友</option></select></label><p id="invite" aria-live="polite"></p><a class="btn" id="share">用 LINE 邀請</a><a class="btn" id="solo" hidden href="#registration">為自己報名 ↓</a><p class="byline">傳送邀請不會保留座位，請記得完成報名。</p></div></main>
+<footer><p><a href="assets/images/0109-afternoon.jpg" download>儲存邀請卡</a>　・　<a href="#who">邀請親友</a></p></footer>
 <div class="dock"><b>1/9 台南・可攜伴</b><a href="#registration" class="btn">免費報名 ↓</a></div>
 <script>
 (function(){
@@ -255,4 +263,25 @@ input,select{padding:16px;font-size:19px;min-height:56px}
 // gentle reveal on scroll
 (function(){if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=document.querySelectorAll('.facts li,.list article,.speaker article,.place article,.reflection,#registration');els.forEach(function(e){e.classList.add('rv')});var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
 </script>
-</body></html>
+<script>(function(){
+const who=document.getElementById('who'), invite=document.getElementById('invite'), share=document.getElementById('share'), solo=document.getElementById('solo');
+const messages=[
+  "最近過得好嗎？好久沒坐下來聊聊了。1/9 要不要一起喝杯茶，聽周醫師談談壓力和睡眠？",
+  "爸，1/9 下午我陪你去聽周醫師聊聊睡眠和放鬆的方法，好嗎？",
+  "媽，平常總是妳在照顧大家。1/9 換我陪妳喝杯茶，聽周醫師聊聊怎麼照顧自己，好嗎？",
+  "1/9 下午我們把事情先放一放，一起去喝杯茶，聽周醫師聊聊壓力和睡眠，好嗎？",
+  "這個下午，留給自己。",
+  "看到這場茶會就想到愛聽音樂的你。1/9 一起去聽周醫師聊壓力和睡眠，再欣賞神韻的音樂，好嗎？",
+  "知道你喜歡看舞蹈，想約你 1/9 一起去聽周醫師聊聊身心放鬆，也看看神韻的舞蹈片段。"
+];
+function personalize(event){
+  const i=who.selectedIndex;
+  invite.textContent=messages[i];
+  share.hidden=i===4; solo.hidden=i!==4;
+  if(i===4){if(event && event.type==='change')solo.click();return;}
+  share.href='https://line.me/R/msg/text/?'+encodeURIComponent(messages[i]+'\n1/9（六）14:30–16:30，14:00 入場\n台南維悅酒店 B1 國際會議廳\n茶會免費，現場播放神韻演出精華影片。請事先報名。\nhttps://socialimpactlab0.github.io/0109-happiness/?utm_source=line&utm_medium=share&utm_campaign=0109_tea&utm_content=doctor_invite');
+}
+who.addEventListener('change',personalize);
+window.addEventListener('pageshow',personalize);
+personalize();
+})();</script></body></html>
