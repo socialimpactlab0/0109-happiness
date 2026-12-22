@@ -355,6 +355,7 @@ h1,h2,h3,.nights .lines,blockquote,.band figcaption,#result .rtype{font-family:"
  <h2><span class="nb">這個下午，</span><span class="nb">想約誰一起來？</span></h2>
  <label>我想約<select id="who"><option>同事</option><option>老朋友</option><option>爸爸</option><option>媽媽</option><option>另一半</option><option>自己</option></select>一起來</label>
  <p id="invite" aria-live="polite"></p>
+ <p id="inviteHint" class="byline">🔗 傳送時將自動附上活動介紹及報名連結。</p>
  <a class="btn gold" id="share">用 LINE 傳給他</a><a class="btn" id="solo" hidden href="#registration">為自己報名 ↓</a>
  <p class="byline">傳送邀請不會保留座位，請記得完成報名。</p>
 </div></section>
@@ -376,7 +377,7 @@ document.getElementById('again').onclick=()=>{qf.reset();res.hidden=true;hint.hi
 const who=document.querySelector('#who'),link=document.querySelector('#share'),inv=document.querySelector('#invite');
 const msgs=['最近睡得好嗎？1/9（六）下午在台南維悅酒店，周院長有一場聊壓力和睡眠的茶會，免費參加、無須購票，要不要一起去聽？','好久沒見了！1/9（六）下午有場聊壓力和睡眠的茶會，在台南維悅酒店，邊喝茶邊聽，要不要一起去？','爸，你最近常說睡不好。1/9 下午我陪你去台南維悅酒店喝茶，聽周醫師聊聊壓力和睡眠，好嗎？','媽，妳最近常說睡不好。1/9 下午我陪妳去台南維悅酒店喝茶，聽周醫師聊聊壓力和睡眠，好嗎？','1/9 下午，我們一起到台南維悅酒店喝杯茶，聽周醫師聊聊壓力和睡眠，好嗎？','這個下午，留給自己。'];
 const SELF=msgs.length-1;
-function personalize(ev){const i=who.selectedIndex;inv.textContent=msgs[i];const solo=document.getElementById('solo');link.hidden=i===SELF;solo.hidden=i!==SELF;
+function personalize(ev){const i=who.selectedIndex;inv.textContent=msgs[i];const solo=document.getElementById('solo');link.hidden=i===SELF;document.getElementById('inviteHint').hidden=i===SELF;solo.hidden=i!==SELF;
 if(i===SELF){if(ev&&ev.type==='change')solo.click();return}
 link.href='https://line.me/R/msg/text/?'+encodeURIComponent(inv.textContent+'\n14:00 入場，14:30–16:30，還有神韻演出精華影片欣賞。茶會免費，請事先報名。\nhttps://socialimpactlab0.github.io/0109-happiness/sleep.html?utm_source=line&utm_medium=share&utm_campaign=0109_tea&utm_content=sleep_doctor')}
 who.onchange=personalize;personalize();
