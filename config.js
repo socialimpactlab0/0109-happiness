@@ -8,6 +8,10 @@ window.TEA_EVENT_CONFIG = {
   // 1/9 活動編號。請勿與舊活動共用同一個活動編號。
   EVENT_ID: "2027-01-09-happiness-tainan",
 
+  // 活動報名中心的活動代碼。報名完成後，會請他「加 LINE，收入場券」。
+  // 複製這個網站做新活動時，要換成新活動的代碼；改成空字串 "" 就不會出現。
+  EVENT_CENTER_CODE: "0109-27",
+
   // 沿用原 mind-body-tea-tainan 的 Meta Pixel。
   // 若不需要 Meta Pixel，可改成空字串 ""。
   META_PIXEL_ID: "770057572700869"

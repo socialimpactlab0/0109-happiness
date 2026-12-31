@@ -143,6 +143,40 @@
     });
   }
 
+  // 報名完成後，請他加 LINE 收入場券。畫面由「活動報名中心」提供，拿不到就不出現，不影響報名。
+  const CENTER_URL = "https://socialimpactlab0.github.io/event-center/signup.js";
+  let centerReady = null;
+  function loadEventCenter() {
+    if (centerReady) return centerReady;
+    centerReady = new Promise(function (resolve) {
+      if (!config.EVENT_CENTER_CODE) return resolve(null);
+      const script = document.createElement("script");
+      script.src = CENTER_URL;
+      script.onload = function () { resolve(window.EventCenter || null); };
+      script.onerror = function () { resolve(null); };
+      document.head.appendChild(script);
+    });
+    centerReady.then(function (center) {
+      if (center && center.info) center.info(config.EVENT_CENTER_CODE).catch(function () {});
+    });
+    return centerReady;
+  }
+
+  function showLineTicket(recordId) {
+    const old = document.getElementById("lineTicket");
+    if (old) old.remove();
+    if (!recordId) return;
+    const box = document.createElement("div");
+    box.id = "lineTicket";
+    const after = successState.querySelector(".cal") || successState.querySelector("p");
+    after.insertAdjacentElement("afterend", box);
+    loadEventCenter().then(function (center) {
+      if (center && center.line) return center.line(box, { event: config.EVENT_CENTER_CODE, id: recordId });
+    }).catch(function (error) {
+      console.warn("LINE ticket unavailable:", error);
+    });
+  }
+
   function showRegistrationSuccess(recordId, partySize) {
     clearPendingSubmission();
     trackEvent("registration_success", {
@@ -154,7 +188,9 @@
     }
     form.hidden = true;
     successState.hidden = false;
-    successState.scrollIntoView({ behavior: "smooth", block: "center" });
+    showLineTicket(recordId);
+    successState.style.scrollMarginTop = "90px";   // 上面留一點，才不會被固定在上方的選單蓋住
+    successState.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function setLoading(loading) {
@@ -278,6 +314,7 @@
   function markFormStarted() {
     if (formStarted) return;
     formStarted = true;
+    loadEventCenter();
     trackEvent("form_start", {
       field: document.activeElement && document.activeElement.name
         ? document.activeElement.name
